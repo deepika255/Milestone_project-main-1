@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "Task Management System API",
+    "description": "Starter requests for the Milestone 3 task API. Run Create task first, then copy its returned _id into taskId.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "taskId", "value": "replace-with-a-created-task-id" }
+  ],
+  "item": [
+    { "name": "Health check", "request": { "method": "GET", "url": "{{baseUrl}}/" } },
+    {
+      "name": "Create task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Complete Node.js assignment\",\n  \"description\": \"Build a REST API using Express\",\n  \"priority\": \"High\",\n  \"status\": \"Pending\",\n  \"dueDate\": \"2026-12-20\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    { "name": "List tasks", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks" } },
+    { "name": "Filter by status", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?status=Pending" } },
+    { "name": "Filter by priority", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?priority=High" } },
+    { "name": "Search title", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?search=assignment" } },
+    { "name": "Sort by due date", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?sort=dueDate" } },
+    { "name": "Task summary", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/stats" } },
+    { "name": "Get one task", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" } },
+    {
+      "name": "Update task",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"In Progress\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    { "name": "Delete task", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/{{taskId}}" } },
+    {
+      "name": "Validation error example",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"   \",\n  \"priority\": \"Urgent\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    }
+  ]
+}
