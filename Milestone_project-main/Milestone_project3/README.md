@@ -1,5 +1,9 @@
 # Task Management System API
 
+## Open the task manager website
+
+Start the server with `npm run dev`, then visit `http://localhost:5000/app/` in your browser. The page lets you create, search, filter, sort, update, complete, and delete tasks through the API. The API health message remains at `http://localhost:5000/`.
+
 A REST API for creating and managing tasks. It uses Node.js, Express, Mongoose and MongoDB. This is a backend-only project; authentication and a frontend are outside the milestone's core requirements.
 
 ## Features

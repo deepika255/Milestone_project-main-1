@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f5">
+    <title>Daymark — Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/app/styles.css">
+    <script src="/app/app.js" defer></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <a class="brand" href="/app/" aria-label="Daymark home"><span class="brand-mark">d</span><span>daymark</span></a>
+        <div class="workspace-label">WORKSPACE</div>
+        <button class="nav-item active" id="allTasksNav"><span class="nav-icon">▦</span> All tasks <span class="nav-count" id="sideCount">0</span></button>
+        <div class="side-section">YOUR VIEWS</div>
+        <button class="nav-item" data-status="Pending"><span class="dot dot-pending"></span> To do</button>
+        <button class="nav-item" data-status="In Progress"><span class="dot dot-progress"></span> In progress</button>
+        <button class="nav-item" data-status="Completed"><span class="dot dot-done"></span> Completed</button>
+        <div class="sidebar-bottom"><div class="avatar">D</div><div><strong>My workspace</strong><small>Personal plan</small></div><span class="more">···</span></div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>My tasks</strong></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><div class="avatar small">D</div></div></header>
+        <section class="content">
+          <div class="heading-row"><div><div class="eyebrow">YOUR PERSONAL OVERVIEW</div><h1>My tasks<span class="heading-period">.</span></h1><p class="subtitle">A little progress each day adds up.</p></div><button class="primary-button" id="newTaskButton"><span>＋</span> New task</button></div>
+
+          <div class="stats-grid" aria-label="Task summary">
+            <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon icon-total">▦</span></div><div class="stat-value" id="totalStat">—</div><div class="stat-caption">in your workspace</div></article>
+            <article class="stat-card"><div class="stat-top"><span>To do</span><span class="stat-icon icon-pending">◷</span></div><div class="stat-value" id="pendingStat">—</div><div class="stat-caption">ready when you are</div></article>
+            <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon icon-progress">↗</span></div><div class="stat-value" id="progressStat">—</div><div class="stat-caption">currently underway</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon icon-completed">✓</span></div><div class="stat-value" id="completedStat">—</div><div class="stat-caption">nice work</div></article>
+          </div>
+
+          <section class="task-section">
+            <div class="section-head"><div><h2>Task list</h2><p id="listSubtitle">Here’s what you’re working on.</p></div><button class="text-button" id="clearFilters">Clear filters</button></div>
+            <div class="toolbar">
+              <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your tasks…" aria-label="Search tasks"></label>
+              <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+              <select id="priorityFilter" aria-label="Filter by priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+              <select id="sortSelect" aria-label="Sort tasks"><option value="latest">Newest first</option><option value="oldest">Oldest first</option><option value="dueDate">Due date</option></select>
+            </div>
+            <div class="task-list" id="taskList" aria-live="polite"></div>
+          </section>
+          <footer class="footer"><span><i class="online-dot"></i> Connected to your task workspace</span><span>Daymark · Task Management</span></footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="taskDialog" class="task-dialog">
+      <form id="taskForm" method="dialog">
+        <div class="dialog-head"><div><div class="eyebrow">MAKE IT HAPPEN</div><h2 id="dialogTitle">Create a task</h2></div><button class="close-button" type="button" id="closeDialog" aria-label="Close">×</button></div>
+        <input type="hidden" id="taskId">
+        <label class="field-label" for="titleInput">Task name</label><input class="form-input" id="titleInput" maxlength="120" required placeholder="What needs to get done?">
+        <label class="field-label" for="descriptionInput">Description <span>(optional)</span></label><textarea class="form-input" id="descriptionInput" rows="3" placeholder="Add a few details…"></textarea>
+        <div class="form-grid"><div><label class="field-label" for="formStatus">Status</label><select class="form-input" id="formStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div><div><label class="field-label" for="formPriority">Priority</label><select class="form-input" id="formPriority"><option>Medium</option><option>High</option><option>Low</option></select></div></div>
+        <label class="field-label" for="dueDateInput">Due date <span>(optional)</span></label><input class="form-input" id="dueDateInput" type="date">
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit" id="saveTaskButton">Create task</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>
